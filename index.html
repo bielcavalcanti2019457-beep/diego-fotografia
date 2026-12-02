@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Leonardo | Fotografia Esportiva</title>
+  <meta name="description" content="Diego Leonardo — fotógrafo esportivo em João Pessoa/PB. Vôlei de praia, basquete, ciclismo, corrida e muito mais." />
+
+  <!-- Prévia do link (WhatsApp, Instagram, etc.) — se o endereço do site for outro, troque o link abaixo -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diego Leonardo | Fotografia Esportiva" />
+  <meta property="og:description" content="Fotógrafo esportivo em João Pessoa/PB. Vôlei de praia, basquete, ciclismo, corrida e mais. Peça seu orçamento." />
+  <meta property="og:image" content="https://diego-fotografia.vercel.app/og.jpg" />
+  <meta property="og:url" content="https://diego-fotografia.vercel.app" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0F0F0F" />
+  <link rel="icon" type="image/png" href="icone.png" />
+  <link rel="apple-touch-icon" href="icone.png" />
+
+  <!-- Fontes: Cormorant Garamond (títulos) + Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       VARIÁVEIS DE TEMA
+       ========================================================= */
+    :root {
+      --bg: #0F0F0F;          /* fundo principal (preto fosco) */
+      --bg-alt: #141414;      /* seções secundárias (cinza carvão) */
+      --text: #F5F5F5;        /* texto principal (off-white) */
+      --muted: #A1A1AA;       /* texto secundário */
+      --gold: #C59B27;        /* detalhes em dourado queimado */
+      --gold-soft: rgba(197, 155, 39, 0.15);
+      --line: rgba(245, 245, 245, 0.08);
+      --whatsapp: #25D366;
+
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+
+      --nav-h: 72px;
+      --radius: 4px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* Foco visível e refinado para navegação por teclado */
+    :focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+
+    .section { padding: 96px 0; }
+    .section--alt { background: var(--bg-alt); }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head p { color: var(--muted); max-width: 520px; margin: 0 auto; }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      transition: background 0.4s var(--ease), color 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    .btn:hover { background: var(--gold); color: var(--bg); transform: translateY(-2px); }
+    .btn--solid { background: var(--gold); color: var(--bg); }
+    .btn--solid:hover { background: transparent; color: var(--gold); }
+    .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* Animação de aparição ao rolar */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =========================================================
+       1. NAVBAR
+       ========================================================= */
+    .navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      z-index: 100;
+      transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      background: rgba(15, 15, 15, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+    .navbar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--gold); }
+
+    .nav-links { display: none; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 100%; height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.4s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-social { display: none; gap: 18px; }
+    .icon-link { display: grid; place-items: center; width: 36px; height: 36px; color: var(--muted); transition: color 0.3s, transform 0.3s; }
+    .icon-link:hover { color: var(--gold); transform: translateY(-2px); }
+    .icon-link svg { width: 20px; height: 20px; }
+
+    /* Menu hambúrguer */
+    .burger { width: 40px; height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 8px; }
+    .burger span { display: block; height: 1px; background: var(--text); transition: transform 0.4s var(--ease), opacity 0.3s; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(15, 15, 15, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu a.m-link { font-family: var(--serif); font-size: 2.2rem; }
+    .mobile-menu a.m-link:hover { color: var(--gold); }
+    .mobile-menu .m-social { display: flex; gap: 24px; margin-top: 16px; }
+
+    @media (min-width: 900px) {
+      .nav-links, .nav-social { display: flex; }
+      .burger, .mobile-menu { display: none; }
+    }
+
+    /* =========================================================
+       2. HERO
+       ========================================================= */
+    .hero {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("hero.jpg");
+      background-size: cover;
+      background-position: center 25%;
+      transform: scale(1.08);
+      animation: heroZoom 14s var(--ease) forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15,15,15,0.55) 0%, rgba(15,15,15,0.4) 50%, rgba(15,15,15,0.95) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; padding: 0 16px; }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(3rem, 11vw, 7.5rem);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+      color: #d9d9dc;
+      margin-bottom: 44px;
+    }
+    .hero .line { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 24px; }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .scroll-hint::after {
+      content: "";
+      width: 1px; height: 40px;
+      background: linear-gradient(var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+    /* =========================================================
+       3. GALERIA (MASONRY)
+       ========================================================= */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 40px;
+    }
+    .filter-btn {
+      padding: 10px 22px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      transition: all 0.3s var(--ease);
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--muted); }
+    .filter-btn.active { color: var(--bg); background: var(--gold); border-color: var(--gold); }
+
+    .masonry { columns: 1; column-gap: 16px; }
+    @media (min-width: 600px) { .masonry { columns: 2; } }
+    @media (min-width: 1000px) { .masonry { columns: 3; } }
+
+    .masonry-item {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      break-inside: avoid;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      cursor: zoom-in;
+      background: var(--bg-alt);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    }
+    .masonry-item.hidden { display: none; }
+    .masonry-item img {
+      width: 100%;
+      height: auto;
+      transition: transform 1.2s var(--ease), filter 0.6s;
+      filter: saturate(0.92);
+    }
+    .masonry-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 55%, rgba(0,0,0,0.75));
+      opacity: 0;
+      transition: opacity 0.5s var(--ease);
+    }
+    .masonry-item figcaption {
+      position: absolute;
+      left: 20px; bottom: 18px;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s var(--ease);
+    }
+    .masonry-item figcaption strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.35rem; }
+    .masonry-item figcaption small { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); }
+    .masonry-item:hover img, .masonry-item:focus-visible img { transform: scale(1.06); filter: saturate(1.05); }
+    .masonry-item:hover::after, .masonry-item:focus-visible::after { opacity: 1; }
+    .masonry-item:hover figcaption, .masonry-item:focus-visible figcaption { opacity: 1; transform: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(8, 8, 8, 0.96);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s var(--ease);
+    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+    .lightbox figure { max-width: 92vw; max-height: 86vh; text-align: center; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      object-fit: contain;
+      margin: 0 auto;
+      transform: scale(0.96);
+      transition: transform 0.5s var(--ease), opacity 0.3s;
+    }
+    .lightbox.open img { transform: scale(1); }
+    .lightbox figcaption { margin-top: 16px; color: var(--muted); font-size: 0.85rem; }
+    .lightbox figcaption strong { color: var(--text); font-family: var(--serif); font-weight: 400; font-size: 1.2rem; margin-right: 10px; }
+    .lb-btn {
+      position: absolute;
+      width: 48px; height: 48px;
+      display: grid; place-items: center;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: color 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .lb-btn:hover { color: var(--gold); border-color: var(--gold); background: var(--gold-soft); }
+    .lb-btn svg { width: 20px; height: 20px; }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 600px) {
+      .lb-prev, .lb-next { top: auto; bottom: 20px; transform: none; }
+      .lb-prev { left: calc(50% - 60px); }
+      .lb-next { right: calc(50% - 60px); }
+    }
+
+    /* =========================================================
+       4. SOBRE
+       ========================================================= */
+    .about-grid { display: grid; gap: 48px; align-items: center; }
+    @media (min-width: 900px) { .about-photo::before { inset: 20px -20px -20px 20px; } .about-grid { grid-template-columns: 1fr 1.1fr; gap: 80px; } }
+    .about-photo { position: relative; isolation: isolate; }
+    .about-photo img { position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: var(--radius); filter: grayscale(0.2); }
+    .about-photo::before {
+      content: "";
+      position: absolute;
+      inset: 14px -10px -14px 14px;
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      z-index: 0;
+      opacity: 0.6;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .about-text p.lead { font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.5; color: var(--text); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .stat strong { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 400; color: var(--gold); line-height: 1; }
+    .stat span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+
+    /* =========================================================
+       5. CONTATO
+       ========================================================= */
+    .contact { text-align: center; position: relative; overflow: hidden; }
+    .contact::before {
+      content: "";
+      position: absolute;
+      width: 600px; height: 600px;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, var(--gold-soft), transparent 65%);
+      pointer-events: none;
+    }
+    .contact .container { position: relative; }
+    .contact p.sub { color: var(--muted); max-width: 540px; margin: 0 auto 44px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    @media (min-width: 600px) { .contact-actions { flex-direction: row; justify-content: center; } }
+    .btn--whatsapp {
+      background: linear-gradient(135deg, #1fae55, var(--whatsapp));
+      border-color: var(--whatsapp);
+      color: #0b1a10;
+      font-weight: 600;
+    }
+    .btn--whatsapp:hover { background: transparent; color: var(--whatsapp); }
+    .contact-info { margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; color: var(--muted); font-size: 0.85rem; }
+    .contact-info a:hover { color: var(--gold); }
+
+    /* =========================================================
+       6. RODAPÉ + BOTÃO FLUTUANTE
+       ========================================================= */
+    .footer { border-top: 1px solid var(--line); padding: 40px 0; }
+    .footer .container { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    @media (min-width: 768px) { .footer .container { flex-direction: row; justify-content: space-between; text-align: left; } }
+    .footer small { color: var(--muted); font-size: 0.78rem; }
+    .footer .socials { display: flex; gap: 8px; }
+
+    .wa-float {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      z-index: 150;
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+      transition: transform 0.3s var(--ease), box-shadow 0.3s;
+    }
+    .wa-float svg { width: 30px; height: 30px; }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 10px 36px rgba(37, 211, 102, 0.5); }
+    .wa-float::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid var(--whatsapp);
+      animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.6); opacity: 0; } }
+
+    body.no-scroll { overflow: hidden; }
+
+    /* Foto redonda do Diego em ação (contato) */
+    .contact-avatar { width: 140px; height: 140px; margin: 0 auto 28px; border-radius: 50%; overflow: hidden; border: 1px solid var(--gold); padding: 5px; }
+    .contact-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+    /* Selo do hero */
+    .hero .kicker { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+
+    /* Modalidades e destaque (seção Sobre) */
+    .sports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .sports-title { width: 100%; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .chip { padding: 7px 16px; font-size: 0.78rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); background: rgba(245,245,245,0.03); }
+    .highlight { margin-top: 28px; padding: 18px 20px; border-left: 2px solid var(--gold); background: var(--gold-soft); border-radius: 0 var(--radius) var(--radius) 0; }
+    .highlight small { display: block; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .highlight p { margin: 0 !important; color: var(--text) !important; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       ÍCONES SVG REUTILIZÁVEIS
+       ========================================================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.25 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       1. NAVBAR
+       ========================================================= -->
+  <header class="navbar" id="navbar">
+    <div class="container">
+      <a href="#inicio" class="logo" aria-label="Diego Leonardo — início">Diego <span>Leonardo</span></a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#inicio" class="active">Início</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-social">
+        <a class="icon-link" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a class="icon-link" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+      </div>
+
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#inicio" class="m-link">Início</a>
+    <a href="#portfolio" class="m-link">Portfólio</a>
+    <a href="#sobre" class="m-link">Sobre</a>
+    <a href="#contato" class="m-link">Contato</a>
+    <div class="m-social">
+      <a class="icon-link" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+      <a class="icon-link" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================
+         2. HERO
+         ========================================================= -->
+    <section class="hero" id="inicio">
+      <!-- 📷 Foto de destaque do hero (para trocar, substitua a URL em HERO_IMG no script) -->
+      <div class="hero-bg" id="heroBg"></div>
+
+      <div class="hero-content">
+        <div class="line reveal"></div>
+        <div class="kicker reveal">Fotografia Esportiva · João Pessoa/PB</div>
+        <h1 class="reveal">Diego Leonardo</h1>
+        <p class="reveal">Capturando a emoção e a energia do esporte</p>
+        <a href="#portfolio" class="btn reveal">Ver Portfólio</a>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">Role</div>
+    </section>
+
+    <!-- =========================================================
+         3. GALERIA / PORTFÓLIO
+         (as fotos são geradas pelo JS a partir da lista PHOTOS)
+         ========================================================= -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Portfólio</span>
+          <h2 class="section-title">Dentro do jogo</h2>
+          <p>Jogadas, superação e a alegria dos atletas — cada partida registrada de perto.</p>
+        </div>
+
+        <div class="filters reveal" role="tablist" aria-label="Filtrar por categoria">
+          <button class="filter-btn active" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+          <button class="filter-btn" data-filter="volei" role="tab" aria-selected="false">Vôlei de Praia</button>
+          <button class="filter-btn" data-filter="basquete" role="tab" aria-selected="false">Basquete</button>
+          <button class="filter-btn" data-filter="outros" role="tab" aria-selected="false">Outros Esportes</button>
+        </div>
+
+        <div class="masonry" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SOBRE O FOTÓGRAFO
+         ========================================================= -->
+    <section class="section section--alt" id="sobre">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img id="aboutImg" src="retrato.jpg" alt="Retrato do fotógrafo Diego Leonardo" />
+        </div>
+
+        <div class="about-text reveal">
+          <span class="eyebrow">Sobre</span>
+          <h2 class="section-title">Oi, prazer!<br />Me chamo Diego.</h2>
+          <p class="lead">Fotografia esportiva vai além de apertar o botão da câmera: é transformar momentos rápidos em lembranças que podem ser revividas para sempre.</p>
+          <p>Sou fotógrafo esportivo e apaixonado por registrar a emoção e a energia que existem no esporte. Gosto de estar presente nos momentos mais importantes de cada partida, buscando capturar não apenas as jogadas, mas também a dedicação, a superação e a alegria dos atletas.</p>
+          <p>Sou uma pessoa dedicada, responsável e sempre procuro evoluir no meu trabalho. Meu objetivo é continuar aprendendo, aprimorando meu olhar e oferecendo um trabalho cada vez melhor, registrando cada partida com dedicação e profissionalismo.</p>
+
+          <div class="highlight">
+            <small>Destaque</small>
+            <p>Cobertura fotográfica oficial do Campeonato Paraibano de Vôlei de Praia 2026 — Sub-15, Sub-17 e Sub-19.</p>
+          </div>
+
+          <div class="sports">
+            <span class="sports-title">Modalidades</span>
+            <span class="chip">🏐 Vôlei de praia</span>
+            <span class="chip">🏀 Basquete</span>
+            <span class="chip">🚴 Ciclismo</span>
+            <span class="chip">🏃 Corrida</span>
+            <span class="chip">🏊 Natação</span>
+            <span class="chip">⚽ Futebol</span>
+            <span class="chip">🥋 Jiu-jitsu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CONTATO E REDES
+         ========================================================= -->
+    <section class="section contact" id="contato">
+      <div class="container reveal">
+        <div class="contact-avatar"><img id="acaoImg" src="diego-em-acao.jpg" alt="Diego Leonardo fotografando em quadra" /></div>
+        <span class="eyebrow">Contato</span>
+        <h2 class="section-title">Vai ter jogo? Eu registro.</h2>
+        <p class="sub">Campeonatos, torneios, treinos ou atletas que querem fotos profissionais. Peça seu orçamento direto pelo WhatsApp.</p>
+
+        <div class="contact-actions">
+          <a class="btn btn--whatsapp" data-link="whatsapp" target="_blank" rel="noopener">
+            <svg><use href="#i-whatsapp"/></svg> Pedir orçamento
+          </a>
+          <a class="btn" data-link="instagram" target="_blank" rel="noopener">
+            <svg><use href="#i-instagram"/></svg> Seguir no Instagram
+          </a>
+        </div>
+
+        <div class="contact-info">
+          <a data-link="instagram" target="_blank" rel="noopener">@diego_fotografiajp</a>
+          <a data-link="whatsapp" target="_blank" rel="noopener">(83) 98191-5792</a>
+          <span>📍 João Pessoa/PB</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. RODAPÉ
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <a href="#inicio" class="logo">Diego <span>Leonardo</span></a>
+      <small>© <span id="year"></span> Diego Leonardo Fotografia Esportiva. Todos os direitos reservados.</small>
+      <div class="socials">
+        <a class="icon-link" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+        <a class="icon-link" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a class="wa-float" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização da foto" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Fechar"><svg><use href="#i-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Foto anterior"><svg><use href="#i-left"/></svg></button>
+    <figure>
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima foto"><svg><use href="#i-right"/></svg></button>
+  </div>
+
+  <script>
+    /* =========================================================
+       🔗 CONFIGURAÇÃO DE CONTATO — SUBSTITUA AQUI
+       Todos os botões com data-link="..." usam estes valores.
+       ========================================================= */
+    const CONTATO = {
+      // Número no formato internacional, só dígitos: 55 + DDD + número
+      whatsappNumero: "5583981915792",
+      whatsappMensagem: "Olá Diego! Vi seu portfólio e gostaria de um orçamento para fotos esportivas.",
+      instagram: "https://www.instagram.com/diego_fotografiajp/",
+    };
+
+    const LINKS = {
+      whatsapp: `https://wa.me/${CONTATO.whatsappNumero}?text=${encodeURIComponent(CONTATO.whatsappMensagem)}`,
+      instagram: CONTATO.instagram,
+    };
+
+    document.querySelectorAll("[data-link]").forEach((el) => {
+      el.href = LINKS[el.dataset.link];
+    });
+
+    /* =========================================================
+       📷 FOTOS — as fotos ficam na mesma pasta que o index.html.
+       Para trocar, coloque a nova foto na pasta e ajuste o caminho
+       entre aspas (ex.: "minha-foto.jpg").
+       cat: volei, basquete ou outros
+       ========================================================= */
+    const HERO_IMG = "hero.jpg";
+    const ACAO_IMG = "diego-em-acao.jpg";
+    const RETRATO_IMG = "retrato.jpg";
+
+    const PHOTOS = [
+      { src: "01-volei-bloqueio.jpg", cat: "volei", title: "Bloqueio" },
+      { src: "02-basquete-enterrada.jpg", cat: "basquete", title: "Enterrada" },
+      { src: "03-outros-ciclismo.jpg", cat: "outros", title: "Ciclismo" },
+      { src: "04-volei-recepcao.jpg", cat: "volei", title: "Recepção" },
+      { src: "05-basquete-disputa-no-garrafao.jpg", cat: "basquete", title: "Disputa no garrafão" },
+      { src: "06-outros-a-torcida.jpg", cat: "outros", title: "A torcida" },
+      { src: "07-volei-na-rede.jpg", cat: "volei", title: "Na rede" },
+      { src: "08-outros-atletismo.jpg", cat: "outros", title: "Atletismo" },
+      { src: "09-basquete-contra-ataque.jpg", cat: "basquete", title: "Contra-ataque" },
+    ];
+
+    document.getElementById("heroBg").style.backgroundImage = `url("${HERO_IMG}")`;
+    document.getElementById("aboutImg").src = RETRATO_IMG;
+    document.getElementById("acaoImg").src = ACAO_IMG;
+
+    const CAT_LABEL = { volei: "Vôlei de Praia", basquete: "Basquete", outros: "Outros Esportes" };
+
+    /* ---------- Monta a galeria ---------- */
+    const gallery = document.getElementById("gallery");
+    PHOTOS.forEach((p, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "masonry-item reveal";
+      fig.dataset.cat = p.cat;
+      fig.dataset.index = i;
+      fig.tabIndex = 0;
+      fig.setAttribute("role", "button");
+      fig.setAttribute("aria-label", `Ampliar foto: ${p.title}`);
+      fig.innerHTML = `
+        <img src="${p.src}" alt="${p.title} — ${CAT_LABEL[p.cat]}" decoding="async" />
+        <figcaption><small>${CAT_LABEL[p.cat]}</small><strong>${p.title}</strong></figcaption>`;
+      gallery.appendChild(fig);
+    });
+
+    /* ---------- Filtros ---------- */
+    let currentFilter = "todos";
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", b === btn);
+        });
+        gallery.querySelectorAll(".masonry-item").forEach((item) => {
+          const show = currentFilter === "todos" || item.dataset.cat === currentFilter;
+          item.classList.toggle("hidden", !show);
+          if (show) {
+            item.classList.remove("visible");
+            requestAnimationFrame(() => requestAnimationFrame(() => item.classList.add("visible")));
+          }
+        });
+      });
+    });
+
+    /* ---------- Lightbox ---------- */
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCaption = document.getElementById("lbCaption");
+    let lbList = [];
+    let lbPos = 0;
+    let lastFocus = null;
+
+    function visibleIndexes() {
+      return PHOTOS.map((p, i) => i).filter((i) => currentFilter === "todos" || PHOTOS[i].cat === currentFilter);
+    }
+
+    function showPhoto() {
+      const p = PHOTOS[lbList[lbPos]];
+      const currentSrc = lbImg.getAttribute("src");
+      lbImg.alt = p.title;
+      lbCaption.innerHTML = `<strong>${p.title}</strong>${CAT_LABEL[p.cat]} · ${lbPos + 1} / ${lbList.length}`;
+      if (currentSrc === p.src && lbImg.complete && lbImg.naturalWidth > 0) {
+        lbImg.style.opacity = 1;
+        return;
+      }
+      lbImg.style.opacity = 0;
+      lbImg.onload = () => { lbImg.style.opacity = 1; };
+      lbImg.onerror = () => { lbImg.style.opacity = 1; };
+      lbImg.src = p.src;
+      if (lbImg.complete && lbImg.naturalWidth > 0) {
+        lbImg.style.opacity = 1;
+      }
+    }
+
+    function openLightbox(index) {
+      lastFocus = document.activeElement;
+      lbList = visibleIndexes();
+      lbPos = lbList.indexOf(index);
+      showPhoto();
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden", "false");
+      document.body.classList.add("no-scroll");
+      document.getElementById("lbClose").focus();
+    }
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("no-scroll");
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function step(dir) {
+      lbPos = (lbPos + dir + lbList.length) % lbList.length;
+      showPhoto();
+    }
+
+    gallery.addEventListener("click", (e) => {
+      const item = e.target.closest(".masonry-item");
+      if (item) openLightbox(Number(item.dataset.index));
+    });
+    gallery.addEventListener("keydown", (e) => {
+      const item = e.target.closest(".masonry-item");
+      if (item && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLightbox(Number(item.dataset.index)); }
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => step(-1));
+    document.getElementById("lbNext").addEventListener("click", () => step(1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+
+    // Swipe no celular
+    let touchX = null;
+    lb.addEventListener("touchstart", (e) => (touchX = e.touches[0].clientX), { passive: true });
+    lb.addEventListener("touchend", (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+      touchX = null;
+    });
+
+    /* ---------- Navbar: fundo translúcido ao rolar ---------- */
+    const navbar = document.getElementById("navbar");
+    const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* ---------- Menu hambúrguer ---------- */
+    const burger = document.getElementById("burger");
+    const mobileMenu = document.getElementById("mobileMenu");
+    function toggleMenu(force) {
+      const open = typeof force === "boolean" ? force : !mobileMenu.classList.contains("open");
+      mobileMenu.classList.toggle("open", open);
+      burger.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", open);
+      burger.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      mobileMenu.setAttribute("aria-hidden", !open);
+      document.body.classList.toggle("no-scroll", open);
+    }
+    burger.addEventListener("click", () => toggleMenu());
+    mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => toggleMenu(false)));
+
+    /* ---------- Link ativo conforme a seção ---------- */
+    const navLinks = document.querySelectorAll(".nav-links a");
+    const sectionObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => sectionObs.observe(s));
+
+    /* ---------- Animações de aparição ---------- */
+    const revealEls = document.querySelectorAll(".reveal");
+    revealEls.forEach((el, i) => {
+      // pequeno atraso escalonado nos elementos do hero
+      if (el.closest(".hero")) el.style.transitionDelay = `${0.15 * i + 0.2}s`;
+    });
+
+    if ("IntersectionObserver" in window) {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("visible");
+            revealObs.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: "0px 0px 120px 0px" });
+      revealEls.forEach((el) => revealObs.observe(el));
+
+      const revealInView = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealEls.forEach((el) => {
+          if (el.classList.contains("visible")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width > 0 && rect.top < vh + 120 && rect.bottom > -50) {
+            el.classList.add("visible");
+            revealObs.unobserve(el);
+          }
+        });
+      };
+      window.addEventListener("load", revealInView);
+      window.addEventListener("hashchange", () => setTimeout(revealInView, 80));
+    } else {
+      revealEls.forEach((el) => el.classList.add("visible"));
+    }
+
+    /* ---------- Ano no rodapé ---------- */
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
